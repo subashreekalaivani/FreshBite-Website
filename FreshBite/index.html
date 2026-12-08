@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff6b35">
+  <title>FreshBite | Delicious food, delivered fresh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-visual">
+      <div class="auth-brand"><span class="brand-mark">F</span> FreshBite</div>
+      <div class="auth-copy">
+        <span class="eyebrow light">GOOD FOOD. GOOD MOOD.</span>
+        <h1>Your cravings,<br><em>delivered.</em></h1>
+        <p>Discover local favourites and enjoy fresh, delicious meals at your doorstep.</p>
+        <div class="auth-food-pic"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=85" alt="Freshly baked pizza"></div>
+        <div class="auth-note"><span>★★★★★</span> Loved by foodies around you</div>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-mobile-brand"><span class="brand-mark">F</span> FreshBite</div>
+      <div class="auth-form-wrap">
+        <div class="auth-heading">
+          <span class="eyebrow">WELCOME TO FRESHBITE</span>
+          <h2 id="authTitle">Welcome back!</h2>
+          <p id="authSubtitle">Sign in to continue your delicious journey.</p>
+        </div>
+        <form id="authForm">
+          <label id="nameLabel" class="hidden">Full name<input id="fullName" type="text" placeholder="Your name"></label>
+          <label>Email address<input id="email" type="email" placeholder="you@example.com" required></label>
+          <label>Password<input id="password" type="password" placeholder="Enter your password" minlength="4" required></label>
+          <div class="auth-options"><label class="remember"><input type="checkbox" id="remember" checked> Remember me</label><a href="#" id="forgotLink">Forgot password?</a></div>
+          <button class="btn btn-primary auth-submit" type="submit" id="authSubmit">Sign in <span>→</span></button>
+          <p class="auth-message" id="authMessage" aria-live="polite"></p>
+        </form>
+        <p class="auth-switch" id="authSwitch">New to FreshBite? <button type="button" id="toggleAuth">Create an account</button></p>
+        <div class="demo-hint">Demo project · Any valid email and password (4+ characters) will work.</div>
+      </div>
+      <div class="auth-footer">© 2026 FreshBite. Made with <span>♥</span> for food lovers.</div>
+    </div>
+  </section>
+
+  <!-- MAIN WEBSITE -->
+  <div id="app" class="hidden">
+    <header class="site-header">
+      <a class="brand" href="#home"><span class="brand-mark">F</span><span>FreshBite</span></a>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+      <nav id="mainNav">
+        <a href="#home" class="active">Home</a><a href="#restaurants">Restaurants</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="accountBtn" title="My account">♙</button>
+        <button class="cart-button" id="cartButton">🛒 <span>Cart</span><b class="cart-count">0</b></button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero section-anchor">
+        <div class="hero-content">
+          <span class="eyebrow"><span class="live-dot"></span> FRESHLY PREPARED, JUST FOR YOU</span>
+          <h1>Good food.<br><em>Great mood.</em></h1>
+          <p>From your favourite local kitchens to your doorstep. Find something delicious today.</p>
+          <div class="hero-actions"><a href="#menu" class="btn btn-primary">Explore menu <span>→</span></a><a href="#restaurants" class="text-link">Discover restaurants ↗</a></div>
+          <div class="hero-stats"><div><strong>20<span>+</span></strong><small>Local kitchens</small></div><div><strong>4.9<span>★</span></strong><small>Customer rating</small></div><div><strong>30<span>min</span></strong><small>Average delivery</small></div></div>
+        </div>
+        <div class="hero-image-wrap"><div class="hero-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&q=90" alt="Colourful fresh food bowl"></div><div class="floating-card"><span class="float-icon">🥗</span><div><b>Fresh & tasty</b><small>Made with care</small></div><span class="float-heart">♥</span></div><div class="hero-sun"></div></div>
+      </section>
+
+      <section class="benefit-strip"><div>🥬 <span>Fresh ingredients</span></div><div>🚴 <span>Fast delivery</span></div><div>🧡 <span>Made with love</span></div><div>🔒 <span>Safe checkout</span></div></section>
+
+      <section id="restaurants" class="section section-anchor">
+        <div class="section-heading"><div><span class="eyebrow">EXPLORE YOUR NEIGHBOURHOOD</span><h2>Popular <em>restaurants</em></h2><p>Handpicked kitchens serving up something special.</p></div><a href="#menu" class="text-link">View all food ↗</a></div>
+        <div class="restaurant-grid" id="restaurantGrid"></div>
+      </section>
+
+      <section id="menu" class="section menu-section section-anchor">
+        <div class="section-heading"><div><span class="eyebrow">MADE TO MAKE YOU HAPPY</span><h2>Find your <em>favourite</em></h2><p>Explore the menu and pick your next delicious meal.</p></div><div class="menu-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search dishes..."></div></div>
+        <div class="filter-row"><div class="category-tabs" id="categoryTabs"><button class="selected" data-category="All">All items</button><button data-category="Pizza">🍕 Pizza</button><button data-category="Burgers">🍔 Burgers</button><button data-category="Bowls">🥗 Bowls</button><button data-category="Desserts">🍰 Desserts</button><button data-category="Drinks">🥤 Drinks</button></div><select id="dietFilter" aria-label="Dietary filter"><option value="All">All dietary</option><option value="Veg">Vegetarian</option><option value="Non-Veg">Non-vegetarian</option></select></div>
+        <div class="food-grid" id="foodGrid"></div>
+      </section>
+
+      <section class="offer-banner"><div><span class="eyebrow light">A LITTLE TREAT FOR YOU</span><h2>Good things come<br>to those who <em>eat.</em></h2><p>Enjoy 15% off your first order with code <b>FRESH15</b>.</p><button class="btn btn-light" id="offerButton">Use offer <span>→</span></button></div><div class="offer-art">🍔</div><span class="offer-spark">✳</span></section>
+
+      <section id="about" class="section about-section section-anchor"><div class="about-image"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=900&q=85" alt="Chef preparing food"></div><div class="about-copy"><span class="eyebrow">OUR LITTLE STORY</span><h2>Food tastes better<br>when it brings us <em>together.</em></h2><p>At FreshBite, we believe every meal should feel special. We connect you with passionate local kitchens that use fresh ingredients and serve every dish with care.</p><div class="about-points"><div><b>01</b><span>Local kitchens, carefully selected</span></div><div><b>02</b><span>Fresh ingredients, every single day</span></div><div><b>03</b><span>Simple ordering, happy eating</span></div></div></div></section>
+
+      <section class="testimonial"><span class="eyebrow">KIND WORDS, FULL HEARTS</span><h2>“The little things make<br><em>every meal special.”</em></h2><div class="stars">★★★★★</div><p>“Fresh food, quick delivery and a lovely experience every time. FreshBite has become my weekend favourite!”</p><b>— A happy FreshBite customer</b></section>
+
+      <section id="contact" class="section contact-section section-anchor"><div><span class="eyebrow">WE'RE HERE FOR YOU</span><h2>Let's talk <em>food.</em></h2><p>Questions, feedback or just want to say hello? We'd love to hear from you.</p><div class="contact-details"><span>✉ hello@freshbite.example</span><span>☎ +91 98765 43210</span><span>⌖ Chennai, Tamil Nadu</span></div></div><form id="contactForm" class="contact-form"><label>Your name<input required placeholder="Your name"></label><label>Email address<input type="email" required placeholder="you@example.com"></label><label>Message<textarea required rows="4" placeholder="Tell us what's on your mind..."></textarea></label><button class="btn btn-primary">Send message <span>→</span></button><p id="contactMessage" class="form-message"></p></form></section>
+    </main>
+
+    <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">F</span><span>FreshBite</span></a><p>Good food. Great mood. Always.</p><div class="footer-links"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></div><small>© 2026 FreshBite. All rights reserved. · Student project demo</small></footer>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2>Your <em>cart</em></h2></div><button class="close-btn" id="closeCart">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-bottom"><div class="coupon-row"><input id="couponInput" placeholder="Coupon code"><button id="applyCoupon">Apply</button></div><p id="couponMessage" class="coupon-message"></p><div class="bill-row"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="bill-row"><span>Delivery fee</span><b id="deliveryFee">₹0</b></div><div class="bill-row total"><span>Total</span><b id="total">₹0</b></div><button class="btn btn-primary checkout-btn" id="checkoutButton">Continue to checkout <span>→</span></button></div></aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-wrap" id="checkoutModal"><div class="modal"><button class="close-btn modal-close" data-close="checkoutModal">×</button><span class="eyebrow">ALMOST THERE</span><h2>Checkout <em>details</em></h2><form id="checkoutForm"><label>Full name<input id="checkoutName" required placeholder="Your full name"></label><label>Phone number<input required type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile number"></label><label>Delivery address<textarea required rows="3" placeholder="House no., street, area, city"></textarea></label><div class="checkout-two"><label>Delivery time<select><option>As soon as possible (30–40 min)</option><option>Within 1 hour</option><option>Schedule for later</option></select></label><label>Payment method<select id="paymentMethod"><option>Cash on delivery</option><option>UPI (demo)</option><option>Card (demo)</option></select></label></div><div class="checkout-total"><span>Amount to pay</span><b id="checkoutTotal">₹0</b></div><button class="btn btn-primary full-btn" type="submit">Place my order <span>→</span></button></form></div></div>
+
+  <!-- ACCOUNT MODAL -->
+  <div class="modal-wrap" id="accountModal"><div class="modal account-modal"><button class="close-btn modal-close" data-close="accountModal">×</button><span class="eyebrow">YOUR FRESHBITE</span><h2>My <em>account</em></h2><div class="profile-card"><div class="profile-avatar">☺</div><div><b id="profileName">Food lover</b><span id="profileEmail"></span></div></div><h3>Recent orders</h3><div id="orderHistory" class="order-history"><p class="empty-note">Your delicious journey starts with your first order.</p></div><button class="btn btn-outline full-btn" id="logoutButton">Sign out</button></div></div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
